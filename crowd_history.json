@@ -1,0 +1,242 @@
+[
+  {
+    "agent": "CrowdIntelligenceAgent",
+    "status": "ok",
+    "severity": "LOW",
+    "reason": "Queue is within safe limits.",
+    "recommendations": [],
+    "data": {
+      "queue": 200.0,
+      "capacity": 2000.0,
+      "incoming_group": 56.0,
+      "projected_queue": 256.0,
+      "occupancy_pct": 12.8
+    },
+    "timestamp": "2026-07-27T17:08:51Z"
+  },
+  {
+    "agent": "CrowdIntelligenceAgent",
+    "status": "ok",
+    "severity": "HIGH",
+    "reason": "Queue will exceed gate capacity.",
+    "recommendations": [
+      "Increase entry processing speed",
+      "Deploy more volunteers",
+      "Open additional entry gate if available"
+    ],
+    "data": {
+      "queue": 2000.0,
+      "capacity": 2000.0,
+      "incoming_group": 56.0,
+      "projected_queue": 2056.0,
+      "occupancy_pct": 102.8
+    },
+    "timestamp": "2026-07-27T17:09:00Z"
+  },
+  {
+    "agent": "CrowdIntelligenceAgent",
+    "status": "ok",
+    "severity": "HIGH",
+    "reason": "Queue will exceed gate capacity.",
+    "recommendations": [
+      "Increase entry processing speed",
+      "Deploy more volunteers",
+      "Open additional entry gate if available"
+    ],
+    "data": {
+      "queue": 2001.0,
+      "capacity": 2000.0,
+      "incoming_group": 56.0,
+      "projected_queue": 2057.0,
+      "occupancy_pct": 102.8
+    },
+    "timestamp": "2026-07-27T17:09:08Z"
+  },
+  {
+    "agent": "CrowdIntelligenceAgent",
+    "status": "ok",
+    "severity": "HIGH",
+    "reason": "Queue will exceed gate capacity.",
+    "recommendations": [
+      "Increase entry processing speed",
+      "Deploy more volunteers",
+      "Open additional entry gate if available"
+    ],
+    "data": {
+      "queue": 2001.0,
+      "capacity": 2000.0,
+      "incoming_group": 56.0,
+      "projected_queue": 2057.0,
+      "occupancy_pct": 102.8
+    },
+    "timestamp": "2026-07-27T17:09:09Z"
+  },
+  {
+    "agent": "CrowdIntelligenceAgent",
+    "status": "ok",
+    "severity": "HIGH",
+    "reason": "Queue will exceed gate capacity.",
+    "recommendations": [
+      "Increase entry processing speed",
+      "Deploy more volunteers",
+      "Open additional entry gate if available"
+    ],
+    "data": {
+      "queue": 2001.0,
+      "capacity": 2000.0,
+      "incoming_group": 56.0,
+      "projected_queue": 2057.0,
+      "occupancy_pct": 102.8
+    },
+    "timestamp": "2026-07-27T17:09:09Z"
+  },
+  {
+    "agent": "CrowdIntelligenceAgent",
+    "status": "ok",
+    "severity": "LOW",
+    "reason": "Queue is within safe limits.",
+    "recommendations": [],
+    "data": {
+      "queue": 200.0,
+      "capacity": 2000.0,
+      "incoming_group": 56.0,
+      "projected_queue": 256.0,
+      "occupancy_pct": 12.8
+    },
+    "timestamp": "2026-07-27T17:09:15Z"
+  },
+  {
+    "agent": "CrowdIntelligenceAgent",
+    "status": "ok",
+    "severity": "LOW",
+    "reason": "Queue is within safe limits.",
+    "recommendations": [],
+    "data": {
+      "queue": 700.0,
+      "capacity": 2000.0,
+      "incoming_group": 56.0,
+      "projected_queue": 756.0,
+      "occupancy_pct": 37.8
+    },
+    "timestamp": "2026-07-27T17:09:21Z"
+  },
+  {
+    "agent": "CrowdIntelligenceAgent",
+    "status": "ok",
+    "severity": "LOW",
+    "reason": "Queue is within safe limits.",
+    "recommendations": [],
+    "data": {
+      "queue": 1500.0,
+      "capacity": 2000.0,
+      "incoming_group": 56.0,
+      "projected_queue": 1556.0,
+      "occupancy_pct": 77.8
+    },
+    "timestamp": "2026-07-27T17:09:27Z"
+  },
+  {
+    "agent": "CrowdIntelligenceAgent",
+    "status": "ok",
+    "severity": "MEDIUM",
+    "reason": "Queue is approaching capacity limit.",
+    "recommendations": [
+      "Monitor closely",
+      "Prepare additional volunteers on standby"
+    ],
+    "data": {
+      "queue": 1900.0,
+      "capacity": 2000.0,
+      "incoming_group": 56.0,
+      "projected_queue": 1956.0,
+      "occupancy_pct": 97.8
+    },
+    "timestamp": "2026-07-27T17:09:31Z"
+  },
+  {
+    "agent": "CrowdIntelligenceAgent",
+    "status": "ok",
+    "severity": "LOW",
+    "reason": "Queue is within safe limits.",
+    "recommendations": [],
+    "data": {
+      "queue": 1200.0,
+      "capacity": 2000.0,
+      "incoming_group": 56.0,
+      "projected_queue": 1256.0,
+      "occupancy_pct": 62.8
+    },
+    "timestamp": "2026-07-27T17:09:57Z"
+  },
+  {
+    "agent": "CrowdIntelligenceAgent",
+    "status": "ok",
+    "severity": "HIGH",
+    "reason": "Queue will exceed gate capacity.",
+    "recommendations": [
+      "Increase entry processing speed",
+      "Deploy more volunteers",
+      "Open additional entry gate if available"
+    ],
+    "data": {
+      "queue": 2000.0,
+      "capacity": 2000.0,
+      "incoming_group": 56.0,
+      "projected_queue": 2056.0,
+      "occupancy_pct": 102.8
+    },
+    "timestamp": "2026-07-27T17:10:09Z"
+  },
+  {
+    "agent": "CrowdIntelligenceAgent",
+    "status": "ok",
+    "severity": "LOW",
+    "reason": "Queue is within safe limits.",
+    "recommendations": [],
+    "data": {
+      "queue": 1500.0,
+      "capacity": 2000.0,
+      "incoming_group": 56.0,
+      "projected_queue": 1556.0,
+      "occupancy_pct": 77.8
+    },
+    "timestamp": "2026-07-27T17:10:55Z"
+  },
+  {
+    "agent": "CrowdIntelligenceAgent",
+    "status": "ok",
+    "severity": "MEDIUM",
+    "reason": "Queue is approaching capacity limit.",
+    "recommendations": [
+      "Monitor closely",
+      "Prepare additional volunteers on standby"
+    ],
+    "data": {
+      "queue": 1800.0,
+      "capacity": 2000.0,
+      "incoming_group": 56.0,
+      "projected_queue": 1856.0,
+      "occupancy_pct": 92.8
+    },
+    "timestamp": "2026-07-27T17:11:02Z"
+  },
+  {
+    "agent": "CrowdIntelligenceAgent",
+    "status": "ok",
+    "severity": "HIGH",
+    "reason": "Queue will exceed gate capacity.",
+    "recommendations": [
+      "Increase entry processing speed",
+      "Deploy more volunteers",
+      "Open additional entry gate if available"
+    ],
+    "data": {
+      "queue": 2000.0,
+      "capacity": 2000.0,
+      "incoming_group": 56.0,
+      "projected_queue": 2056.0,
+      "occupancy_pct": 102.8
+    },
+    "timestamp": "2026-07-27T17:19:39Z"
+  }
+]
