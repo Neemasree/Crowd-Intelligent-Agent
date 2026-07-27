@@ -1,0 +1,6 @@
+node_modules/
+crowd_history.json
+.env
+__pycache__/
+*.pyc
+dist/
