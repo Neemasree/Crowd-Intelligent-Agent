@@ -11,7 +11,15 @@ const COLORS = {
 
 const SEVERITY_ICON = { LOW: "🟢", MEDIUM: "🟡", HIGH: "🔴", CRITICAL: "🚨", error: "⚠️" };
 const POLL_INTERVAL = 5000;
-const TOTAL_SLOTS = 40; // venue capacity slots shown in grid
+const TOTAL_SLOTS = 40;
+
+function speak(text) {
+  const u = new SpeechSynthesisUtterance(text);
+  u.rate = 0.9;
+  u.pitch = 1;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
 
 /* ── single stick person SVG ── */
 function StickPerson({ color, glow, walking, delay = 0, entering = false }) {
@@ -223,7 +231,15 @@ export default function CrowdAgent() {
   const [history, setHistory] = useState([]);
   const [autoPolling, setAutoPolling] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const prevSeverityRef = useRef(null);
   const pollRef = useRef(null);
+
+  useEffect(() => {
+    fetch("/api/crowd/state").then(r => r.json()).then(d => {
+      if (d.current_queue != null) setForm(f => ({ ...f, queue: String(d.current_queue) }));
+    }).catch(() => {});
+  }, []);
 
   const severity = result?.status === "error" ? "error" : result?.severity || "idle";
   const col = COLORS[severity] || COLORS.idle;
@@ -258,12 +274,32 @@ export default function CrowdAgent() {
       });
       const data = await res.json();
       setResult(data);
+      if (data.status === "ok") {
+        const newSev = data.severity;
+        if (!muted && newSev !== prevSeverityRef.current) {
+          if (newSev === "CRITICAL") speak("Attention. Gate capacity exceeded. Immediate crowd control measures are required.");
+          else if (newSev === "HIGH") speak("Warning. Queue is approaching gate capacity.");
+          else if (newSev === "MEDIUM") speak("Caution. Queue is building up.");
+        }
+        prevSeverityRef.current = newSev;
+        setForm(f => ({ ...f, queue: String(data.data.projected_queue), incoming_group: "" }));
+      }
       fetchHistory();
     } catch {
       setResult({ status: "error", severity: null, reason: "Network error — is the Flask server running?", recommendations: [], data: {}, timestamp: new Date().toISOString() });
     }
     setLoading(false);
   }
+
+  const capacityWarning = (() => {
+    const q = parseFloat(form.queue);
+    const c = parseFloat(form.capacity);
+    const g = parseFloat(form.incoming_group) || 0;
+    if (!isNaN(q) && !isNaN(c) && g > 0 && (q + g) > c) {
+      return `⚠️ Adding ${g} people will exceed gate capacity by ${Math.round((q + g) - c)}.`;
+    }
+    return null;
+  })();
 
   function handleSubmit(e) { e.preventDefault(); submitAnalysis(); }
 
@@ -316,10 +352,16 @@ export default function CrowdAgent() {
         body { background: #020817; font-family: 'Segoe UI', sans-serif; }
         ::-webkit-scrollbar { width: 4px; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        .dashboard-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+        @media (min-width: 760px) {
+          .dashboard-shell { max-width: 1160px !important; }
+          .dashboard-grid { grid-template-columns: minmax(420px, 0.95fr) minmax(500px, 1.05fr); align-items: start; }
+          .venue-card { margin-bottom: 0 !important; }
+        }
       `}</style>
 
       <div style={{ minHeight: "100vh", background: "#020817", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
-        <div style={{ width: "100%", maxWidth: 520 }}>
+        <div className="dashboard-shell" style={{ width: "100%", maxWidth: 520 }}>
 
           {/* header */}
           <div style={{ textAlign: "center", marginBottom: 20 }}>
@@ -330,7 +372,7 @@ export default function CrowdAgent() {
             <p style={{ color: "#475569", fontSize: 11, marginTop: 3 }}>Entrance congestion monitor</p>
           </div>
 
-          {/* CRITICAL banner */}
+          {/* CRITICAL / Limit Exceeded banner */}
           {severity === "CRITICAL" && (
             <div style={{
               background: "#2d0040", border: "1px solid #a855f7", borderRadius: 10,
@@ -338,13 +380,14 @@ export default function CrowdAgent() {
               animation: "flash 0.8s ease-in-out infinite",
             }}>
               <span style={{ color: "#c084fc", fontWeight: 700, fontSize: 13 }}>
-                🚨 CRITICAL — Immediate action required
+                🚨 GATE LIMIT EXCEEDED — Crowd has surpassed gate capacity!
               </span>
             </div>
           )}
 
+          <div className="dashboard-grid">
           {/* venue scene */}
-          <div style={{
+          <div className="venue-card" style={{
             background: "#0d1117", border: `1px solid ${col.bar}33`,
             borderRadius: 16, padding: "14px 16px", marginBottom: 14,
             position: "relative", "--glow": col.glow,
@@ -360,6 +403,7 @@ export default function CrowdAgent() {
             <VenueScene occupancyPct={occupancy} severity={severity} />
           </div>
 
+          <div>
           {/* form */}
           <div style={{ background: "#0d1117", border: "1px solid #1e293b", borderRadius: 16, padding: 20 }}>
             <form onSubmit={handleSubmit}>
@@ -379,8 +423,13 @@ export default function CrowdAgent() {
                 <label style={labelStyle}>Incoming Group <span style={{ color: "#475569" }}>(optional)</span></label>
                 <input style={inputStyle} placeholder="e.g. 20" value={form.incoming_group}
                   onChange={e => setForm(f => ({ ...f, incoming_group: e.target.value }))} />
+                {capacityWarning && (
+                  <div style={{ marginTop: 6, padding: "6px 10px", borderRadius: 6, background: "#2a1f0a", border: "1px solid #f59e0b55", color: "#fbbf24", fontSize: 12 }}>
+                    {capacityWarning}
+                  </div>
+                )}
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 10 }}>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr auto auto", gap: 10 }}>
                 <button type="submit" disabled={loading} style={{
                   padding: "10px 0", borderRadius: 10, border: "none",
                   background: loading ? "#1e293b" : `linear-gradient(135deg, ${col.bar}, ${col.glow})`,
@@ -397,6 +446,15 @@ export default function CrowdAgent() {
                   fontSize: 13, fontWeight: 600, cursor: "pointer",
                 }}>
                   {autoPolling ? "⏹ Stop" : "▶ Auto"}
+                </button>
+                <button type="button" onClick={() => setMuted(m => !m)} style={{
+                  padding: "10px 14px", borderRadius: 10,
+                  border: `1px solid ${muted ? "#334155" : "#6366f1"}`,
+                  background: muted ? "#0d1117" : "#1e1b4b",
+                  color: muted ? "#475569" : "#818cf8",
+                  fontSize: 13, fontWeight: 600, cursor: "pointer",
+                }}>
+                  {muted ? "🔇" : "🔊"}
                 </button>
               </div>
             </form>
@@ -457,6 +515,8 @@ export default function CrowdAgent() {
                 }
               </div>
             )}
+          </div>
+          </div>
           </div>
 
           <div style={{ textAlign: "center", marginTop: 12, color: "#1e293b", fontSize: 9, letterSpacing: 1 }}>

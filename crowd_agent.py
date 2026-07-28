@@ -1,10 +1,6 @@
 import os
 from datetime import datetime, timezone
 
-THRESHOLD_CRITICAL = float(os.getenv("CROWD_THRESHOLD_CRITICAL", 120))
-THRESHOLD_HIGH     = float(os.getenv("CROWD_THRESHOLD_HIGH", 100))
-THRESHOLD_MEDIUM   = float(os.getenv("CROWD_THRESHOLD_MEDIUM", 85))
-
 
 def _now_iso():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -23,6 +19,9 @@ def _error(reason):
 
 
 def crowd_intelligence_agent(queue, capacity, incoming_group=0):
+    THRESHOLD_CRITICAL = 100
+    THRESHOLD_HIGH     = 95
+    THRESHOLD_MEDIUM   = 85
     try:
         queue = float(queue)
         capacity = float(capacity)
@@ -40,7 +39,7 @@ def crowd_intelligence_agent(queue, capacity, incoming_group=0):
 
     if occupancy_pct >= THRESHOLD_CRITICAL:
         severity = "CRITICAL"
-        reason = "Queue has critically exceeded gate capacity. Immediate action required."
+        reason = f"Gate limit exceeded — projected queue ({int(projected_queue)}) surpasses capacity ({int(capacity)})."
         recommendations = [
             "IMMEDIATELY halt incoming group entry",
             "Activate emergency crowd dispersal protocol",
